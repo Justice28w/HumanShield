@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HumanShield | Cyber Safety Centre</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<aside class="sidebar"><div class="logo">◈ Human<span>Shield</span></div><div class="side-label">WORKSPACE</div><a class="nav active" href="#overview">▦ Overview</a><a class="nav" href="#scanner">⌕ Threat scanner</a><a class="nav" href="#learn">▤ Learn</a><a class="nav" href="#quiz">✓ Knowledge check</a><div class="side-note">HUMAN-CENTRED<br>CYBER DEFENCE</div></aside>
+<main class="main">
+<header><div><div class="eyebrow">SECURITY AWARENESS PLATFORM</div><h1>Cyber Safety Centre</h1><p class="muted">Detect manipulation. Make safer decisions. Build cyber awareness.</p></div><div class="status"><i></i> Prototype online</div></header>
+<section id="overview" class="stats">
+<div class="stat"><span>Total scans</span><strong id="total">0</strong><small>Messages checked on this device</small></div>
+<div class="stat"><span>High risk</span><strong id="high">0</strong><small>Require immediate caution</small></div>
+<div class="stat"><span>Needs review</span><strong id="caution">0</strong><small>Some warning signs detected</small></div>
+<div class="stat"><span>Low indicators</span><strong id="low">0</strong><small>Not proof of safety</small></div>
+</section>
+<section id="scanner" class="panel scanner">
+<div class="panel-head"><div><div class="eyebrow">01 / DETECTION</div><h2>Social engineering scanner</h2><p class="muted">Paste a suspicious SMS, WhatsApp message, email or URL.</p></div><span class="pill">EXPLAINABLE ANALYSIS</span></div>
+<textarea id="message" placeholder="Example: URGENT! Your account will be suspended. Send your OTP to verify your identity..."></textarea>
+<div class="actions"><button id="analyse">Analyse for threats →</button><button class="button-quiet" id="clear">Clear</button><span class="muted tiny">Your original message is not stored by this demo.</span></div>
+<div id="result" class="result hidden"></div>
+<div class="samples"><span class="muted tiny">TRY A SCENARIO:</span><button class="sample" data-sample="0">Fake bank alert</button><button class="sample" data-sample="1">Prize scam</button><button class="sample" data-sample="2">Normal reminder</button></div>
+</section>
+<section class="two-col">
+<div id="learn" class="panel"><div class="eyebrow">02 / PREVENTION + EDUCATION</div><h2>Learn the attack patterns</h2><p class="muted">Recognise the techniques criminals use to manipulate people.</p><div id="lessons" class="lesson-list"></div></div>
+<div id="quiz" class="panel"><div class="eyebrow">03 / TEST YOUR AWARENESS</div><h2>Quick knowledge check</h2><p class="muted">Answer four short scenarios to test your decision-making.</p><div id="quizbox"><div id="question"></div><div id="choices"></div><div class="quiz-actions"><button id="next" disabled>Next question →</button></div><div id="quizfeedback"></div></div></div>
+</section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h2>Recent scan activity</h2></div><span class="muted tiny">Latest 8 scans</span></div><div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Type</th><th>Risk</th><th>Score</th></tr></thead><tbody id="recent"><tr><td colspan="4" class="muted">No scans yet.</td></tr></tbody></table></div></section>
+<footer>HumanShield MVP • Educational prototype • Automated scores are indicative, not a guarantee. Always verify unexpected requests independently.</footer>
+</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
